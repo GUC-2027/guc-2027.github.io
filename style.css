@@ -138,6 +138,10 @@ summary:hover { color: var(--blue) }
 .more { white-space: nowrap }
 .panel p + p { margin-top: 12px }
 .section-title p { color: var(--faded); margin-top: 12px; font-size: 17px }
+#program-title small { display: inline-block; font-size: .48em; font-weight: 450; letter-spacing: -.035em; color: var(--faded) }
+@media screen and (max-width: 560px) {
+  #program-title small { display: block; margin-top: 8px }
+}
 .controls { flex-wrap: wrap; gap: 15px }
 .controls button { font-weight: 570; font-size: 14px; border: 1px solid #b9c0ce; border-radius: 6px; padding: 10px 15px; line-height: 1.35; gap: 7px }
 .controls button:hover { border-color: var(--blue); color: var(--blue) }
