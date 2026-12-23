@@ -122,7 +122,9 @@ summary:hover { color: var(--blue) }
 #support { margin-top: 32px; border-top: 1px solid var(--rule); padding-top: 26px }
 #support h3 { font-size: clamp(22px, 1.8vw, 28px); color: var(--ink); margin-bottom: 16px }
 .iclr-notice { border-left: 3px solid #a1b3ee; padding-left: 1em; font-size: .92em; overflow-wrap: anywhere }
-.speakers, .organizers { display: grid; grid-template-columns: repeat(4,1fr); gap: 40px 24px }
+.speakers, .organizers { display: grid; gap: 40px 24px }
+.speakers { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.organizers { grid-template-columns: repeat(4, 1fr) }
 .person { display: block; text-align: center; min-width: 0 }
 .person img { width: clamp(132px, 12.2vw, 180px); height: auto; aspect-ratio: 1; margin: 0 auto 24px; border-radius: 50%; object-fit: cover; background: #e7ebf4; filter: grayscale(100%); transition: filter .3s }
 .person .shafto { object-position: 50% 0 }
@@ -186,7 +188,7 @@ footer .text-link { margin-left: auto }
   .deadlines dd { font-size: 21px }
   .paper-grid { grid-template-columns: 1fr }
   .paper-grid, .schedule { gap: 38px }
-  .speakers,.organizers { grid-template-columns: repeat(2,1fr) }
+  .organizers { grid-template-columns: repeat(2,1fr) }
   .person img { width: 150px }
   .organizers a, .person h3 { font-size: 22px }
   .panel { grid-template-columns: 1fr; gap: 12px }
@@ -232,6 +234,10 @@ footer .text-link { margin-left: auto }
   h1 { font-size: 9.2vw }
   .model { position: absolute; top: 63px; width: 50%; right: -5%; margin: 0 }
   .subtitle { font-size: 19px }
+}
+@media screen and (max-width: 700px) {
+  .speakers { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .speakers .person:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center }
 }
 @media (max-width: 560px) {
   .intro .eyebrow { font-size: 11.5px; gap: 9px }
@@ -279,7 +285,7 @@ footer .text-link { margin-left: auto }
   .section-title p { font-size: 11pt }
   .paper-grid { display: block }
   .submission { margin-top: 20pt; padding: 12pt 0 }
-  .speakers, .organizers { grid-template-columns: repeat(2, 1fr) }
+  .organizers { grid-template-columns: repeat(2, 1fr) }
   .person, .organizers li, .schedule li, .panel { break-inside: avoid }
   .person img { width: 80pt }
   .print-program main > :not(#program) { display: none }
