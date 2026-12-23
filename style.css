@@ -1,0 +1,294 @@
+@font-face {
+  font-family: 'DM Sans';
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url('assets/dm-sans.woff2') format('woff2');
+}
+:root {
+  --ink: #101728;
+  --blue: #214bea;
+  --link: #1b41cc;
+  --paper: #f8f9f9;
+  --faded: #4a5364;
+  --rule: #d6dae1;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --head: 80px;
+  color: var(--ink);
+  background: var(--paper);
+  font: 430 100%/1.6 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--head);
+}
+*, *::before, *::after { box-sizing: border-box }
+body, p, ul, ol, dl, dd, h1, h2, h3, h4 { margin: 0 }
+a { color: inherit; text-decoration: none }
+button { color: inherit; font: inherit; cursor: pointer; background: none; border: none; padding: 0 }
+[hidden] { display: none !important }
+:focus-visible { outline: 3px solid #5370fe; outline-offset: 5px }
+::selection { color: #0a2067; background: #c8d5ff }
+img { display: block; max-width: 100% }
+svg {
+  width: 1.2em; height: 1.2em; vertical-align: middle; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+}
+.symbols { width: 0; height: 0; position: absolute }
+.down { transform: rotate(90deg) }
+.up { transform: rotate(-90deg) }
+.wrap { width: min(86%, 1280px); margin-inline: auto }
+.skip { position: fixed; left: 16px; top: -120px; z-index: 8; color: white; background: var(--ink); padding: 12px }
+.skip:focus { top: 12px }
+.mast { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule) }
+.mast-inner, .brand, nav, nav a, .eyebrow, .when, .when > *, .actions, .actions a, .section-title, .text-link, .controls, .controls button, footer .wrap {
+  display: flex; align-items: center;
+}
+.mast-inner { height: calc(var(--head) - 1px); justify-content: space-between }
+.brand { font-size: 26px; font-weight: 780; letter-spacing: -.055em; line-height: 1; gap: 10px }
+.brand img { margin-left: -2px }
+.year { color: var(--blue); font-weight: 590; margin-left: .045em }
+nav { gap: clamp(24px, 3.05vw, 54px); font-size: 15px; font-weight: 570; letter-spacing: -.015em }
+nav a, .text-link, .person h3, .organizers a, .secondary, .controls button { transition: color .18s, border-color .18s, background .18s }
+nav a:hover, .when a:hover, .secondary:hover, .person:hover h3, .organizers a:hover, .text-link:hover { color: var(--blue) }
+.iclr { color: var(--link); gap: 8px; border-left: 1px solid #c7ccd5; padding-left: clamp(24px, 3vw, 48px) }
+.iclr svg { width: 16px; height: 16px; stroke-width: 2.1 }
+/* The full artwork fits in the viewport without clipping the surrounding points. */
+.hero {
+  position: relative; isolation: isolate;
+  display: flex; align-items: center; padding-block: clamp(56px, 5vw, 82px) clamp(54px, 5.1vw, 84px);
+}
+.intro { z-index: 1 }
+.eyebrow, .label, .deadlines dt, .schedule h3 {
+  color: var(--link); font: 600 13px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .105em;
+}
+.eyebrow { gap: 13px }
+.eyebrow span { display: block; width: 34px; height: 2px; background: var(--blue) }
+h1 { margin: .255em 0 .26em -.052em; font-size: clamp(72px, 6.92vw, 104px); line-height: .975; letter-spacing: -.071em; font-weight: 620 }
+h1 span { color: var(--blue) }
+.subtitle { font-size: clamp(21px, 1.78vw, 28px); line-height: 1.28; letter-spacing: -.029em; color: #384052; font-weight: 440 }
+.when { margin-block: clamp(24px, 2.2vw, 36px) clamp(28px, 2.55vw, 42px); flex-wrap: wrap; gap: 12px 26px; font-weight: 540; font-size: clamp(15px, 1.17vw, 18px); letter-spacing: -.012em }
+.when > * { gap: 9px }
+.when svg { color: var(--blue); width: 20px; height: 20px }
+.actions { gap: 29px; font-weight: 610; font-size: 16px; letter-spacing: -.015em }
+.actions a { gap: 15px; min-height: 52px }
+.actions svg { stroke-width: 2 }
+.actions .primary { color: #fff; background: var(--blue); border-radius: 7px; padding: 0 24px; transition: background .18s }
+.actions .primary:hover { background: #1336bd }
+.actions .secondary { gap: 10px }
+.actions a:hover svg { translate: 0 2px }
+.model { position: absolute; right: -3.8%; width: 57%; pointer-events: none; z-index: 0 }
+.model img { width: 100%; height: auto; mask-image: radial-gradient(ellipse farthest-corner, #000 62%, transparent 84%) }
+#dates { background: #eef2fc; border-block: 1px solid #d7dff3 }
+.deadlines { display: grid; grid-template-columns: 1fr 1fr 1.12fr; padding-block: 36px }
+.deadlines div { padding-right: 26px }
+.deadlines div + div { border-left: 1px solid #c7d2ed; padding-left: clamp(32px, 4.8vw, 72px) }
+.deadlines div:last-child { padding-right: 0 }
+.deadlines dt { font-size: 12px; letter-spacing: .095em }
+.deadlines dd { font-size: clamp(23px, 1.95vw, 29px); letter-spacing: -.045em; font-weight: 610; line-height: 1.25; margin-top: 9px }
+.deadlines small { display: block; color: var(--faded); font-weight: 440; font-size: 15px; margin-top: 6px; letter-spacing: -.009em; line-height: 1.4 }
+.section { padding-block: clamp(65px, 6.4vw, 100px) }
+.section + .section { border-top: 1px solid var(--rule) }
+.section-title { justify-content: space-between; gap: 18px; margin-bottom: clamp(34px, 3.6vw, 54px) }
+h2 { font-weight: 600; font-size: clamp(42px, 4.45vw, 68px); line-height: 1.04; letter-spacing: -.061em; margin-left: -.045em }
+h3 { font-weight: 620; font-size: clamp(25px, 2vw, 32px); line-height: 1.2; letter-spacing: -.038em }
+h4 { font-size: 20px; margin-top: 28px; font-weight: 630; letter-spacing: -.035em; border-top: 1px solid var(--rule); padding-top: 20px }
+.text-link { font-size: 15px; color: var(--link); gap: 9px; font-weight: 590; line-height: 1.5 }
+.text-link:hover { text-decoration: underline; text-underline-offset: 4px }
+.paper-grid { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: clamp(45px, 6vw, 104px); align-items: start }
+.prose, .panel, .contact { font-size: clamp(17px, 1.3vw, 20px); letter-spacing: -.012em; color: #31394a }
+.lead { font-weight: 510; font-size: clamp(21px, 1.82vw, 28px); line-height: 1.4; letter-spacing: -.03em; color: var(--ink) }
+.workshop-date { display: inline-block }
+.prose p + p, .prose details + p { margin-top: 1.15em }
+details { border-top: 1px solid var(--rule) }
+.prose details { margin-top: 32px }
+summary { cursor: pointer; list-style: none; font-size: clamp(19px, 1.5vw, 23px); font-weight: 600; letter-spacing: -.035em; color: var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 20px }
+summary::-webkit-details-marker { display: none }
+summary::after { content: ''; background: linear-gradient(var(--blue),var(--blue)) center/100% 2px no-repeat, linear-gradient(var(--blue),var(--blue)) center/2px 100% no-repeat; width: 16px; height: 16px; flex: none }
+details[open] summary::after { background-size: 100% 2px, 0 0 }
+summary:hover { color: var(--blue) }
+.prose ul { padding: 0 0 0 1.15em; font-size: .94em }
+.prose li { padding-left: .3em }
+.prose li::marker { color: var(--blue) }
+.prose li + li { margin-top: .7em }
+.submission { padding: clamp(24px,2.7vw,42px); background: #eef2fc; border-top: 3px solid var(--blue); font-size: clamp(16px, 1.15vw, 18px); line-height: 1.55; letter-spacing: -.01em }
+.submission p { color: #343d53; margin-top: 14px }
+.submission a, .iclr-notice a, .panel a, .contact a, .program-note a { color: var(--link); font-weight: 560; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #95a9f8 }
+.submission a:hover, .iclr-notice a:hover, .contact a:hover, .panel a:hover, .program-note a:hover { text-decoration-color: currentColor }
+.submission svg { width: .95em; height: .95em; stroke-width: 2; margin-top: -.12em }
+.submission strong { color: var(--ink); font-weight: 650 }
+.formats { margin-top: 16px; border-block: 1px solid #c7d2ed }
+.formats div { display: flex; flex-wrap: wrap; gap: 2px 12px; justify-content: space-between; padding-block: 9px }
+.formats div + div { border-top: 1px solid #c7d2ed }
+.formats dt { font-weight: 630 }
+.formats dd { color: var(--link); font-weight: 550 }
+#support { margin-top: 32px; border-top: 1px solid var(--rule); padding-top: 26px }
+#support h3 { font-size: clamp(22px, 1.8vw, 28px); color: var(--ink); margin-bottom: 16px }
+.iclr-notice { border-left: 3px solid #a1b3ee; padding-left: 1em; font-size: .92em; overflow-wrap: anywhere }
+.speakers, .organizers { display: grid; grid-template-columns: repeat(4,1fr); gap: 40px 24px }
+.person { display: block; text-align: center; min-width: 0 }
+.person img { width: clamp(132px, 12.2vw, 180px); height: auto; aspect-ratio: 1; margin: 0 auto 24px; border-radius: 50%; object-fit: cover; background: #e7ebf4; filter: grayscale(100%); transition: filter .3s }
+.person .shafto { object-position: 50% 0 }
+.person:hover img, .person:focus-visible img { filter: none }
+.label { display: block; font-size: 12px; margin-bottom: 8px }
+.person h3, .organizers a { font-size: clamp(19px, 1.62vw, 25px); letter-spacing: -.038em; font-weight: 610 }
+.person p, .organizers span { color: var(--faded); font-size: 16px; letter-spacing: -.01em; line-height: 1.4; margin-top: 6px }
+.person svg, .organizers svg { color: var(--blue); width: .77em; height: .77em; margin-top: -.1em; stroke-width: 2.1 }
+.panel { border-top: 1px solid var(--rule); margin-top: 54px; padding-top: 38px; display: grid; grid-template-columns: 1fr 3fr; gap: 36px }
+.panel h3 { color: var(--ink) }
+.more { white-space: nowrap }
+.panel p + p { margin-top: 12px }
+.section-title p { color: var(--faded); margin-top: 12px; font-size: 17px }
+.controls { flex-wrap: wrap; gap: 15px }
+.controls button { font-weight: 570; font-size: 14px; border: 1px solid #b9c0ce; border-radius: 6px; padding: 10px 15px; line-height: 1.35; gap: 7px }
+.controls button:hover { border-color: var(--blue); color: var(--blue) }
+.schedule { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5% }
+.schedule h3 { border-bottom: 2px solid var(--blue); padding-bottom: 14px }
+.schedule ol { list-style: none; padding: 0 }
+.schedule li { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: clamp(17px, 1.3vw, 20px); letter-spacing: -.02em; font-weight: 580; line-height: 1.4 }
+.schedule li span { font-size: .94em; color: var(--faded); font-weight: 440; letter-spacing: -.008em }
+.program-note { max-width: 75ch; margin-top: 30px; color: var(--faded); font-size: 17px }
+.organizers { padding: 0; list-style: none; gap: 36px 24px }
+.organizers li { display: flex; flex-direction: column; line-height: 1.25 }
+.organizers a { align-self: start }
+.organizers span { display: block }
+.contact { margin-top: 58px; border-top: 1px solid var(--rule); padding-top: 30px }
+footer { background: #eef2fc; border-top: 1px solid #d7dff3 }
+footer .wrap { gap: 32px; padding-block: 34px; font-size: 15px; color: var(--faded) }
+footer .brand { color: var(--ink); font-size: 22px; gap: 8px }
+footer .text-link { margin-left: auto }
+@media (prefers-reduced-motion:no-preference) {
+  :root { scroll-behavior: smooth }
+}
+@media (max-width: 1150px) {
+  .wrap { width: 89% }
+  .schedule { gap: 4% }
+  .speakers,.organizers { gap: 38px 16px }
+  .person h3,.organizers a { font-size: 19px }
+  .person p,.organizers span { font-size: 15px }
+  .paper-grid { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 4.5% }
+  .deadlines div + div { padding-left: 28px }
+  .actions { font-size: 15px; gap: 24px }
+  .actions a { min-height: 48px }
+  .when { gap: 12px 18px; font-size: 14px }
+  .when > * { gap: 6px }
+}
+@media (max-width: 960px) {
+  :root { --head: 70px }
+  h1 { font-size: 7.2vw }
+  .model { width: 55% }
+  .eyebrow { font-size: 12px }
+  .intro { width: 57% }
+  .nav-toggle { font-weight: 600; align-items: center; gap: 9px }
+  .subtitle { font-size: 20px }
+  .actions .primary { padding: 0 17px }
+  .deadlines { padding-block: 28px }
+  .deadlines div { padding-right: 14px }
+  .deadlines div + div { padding-left: 19px }
+  .deadlines small { font-size: 14px }
+  .deadlines dd { font-size: 21px }
+  .paper-grid { grid-template-columns: 1fr }
+  .paper-grid, .schedule { gap: 38px }
+  .speakers,.organizers { grid-template-columns: repeat(2,1fr) }
+  .person img { width: 150px }
+  .organizers a, .person h3 { font-size: 22px }
+  .panel { grid-template-columns: 1fr; gap: 12px }
+  .controls { gap: 8px }
+  .controls button { padding-inline: 12px }
+  .schedule { grid-template-columns: 1fr }
+}
+@media (max-width: 780px) {
+  :root { --head: 65px }
+  .wrap { width: 88% }
+  .mast-inner { flex-wrap: wrap; height: auto; min-height: calc(var(--head) - 1px) }
+  .brand { font-size: 23px; gap: 8px }
+  .brand img { width: 33px; height: 33px }
+  .nav-toggle { display: flex; font-size: 15px; min-height: 44px }
+  .nav-toggle span { width: 18px; height: 8px; border-block: 1.8px solid }
+  .nav-toggle[aria-expanded="true"] span { border-bottom-color: transparent; transform: translateY(3px) }
+  nav { flex-basis: 100%; flex-wrap: wrap; gap: 12px 24px; padding-bottom: 14px }
+  .nav-toggle:not([hidden]) ~ nav { position: absolute; inset: 100% 0 auto; padding: 8px 6% 19px; border-bottom: 1px solid var(--rule); background: var(--paper); display: grid; gap: 0 }
+  .nav-toggle:not([hidden]) ~ nav a { padding: 12px 0; border-top: 1px solid var(--rule) }
+  .iclr { padding-left: 0; border: none }
+  .hero { flex-direction: column; align-items: start; padding-block: 46px 20px }
+  .intro { width: 100% }
+  h1 { font-size: clamp(56px, 12.4vw, 84px); margin-block: .35em; line-height: .99 }
+  .model { position: static; width: min(100%, 490px); margin: 18px auto 0 }
+  .subtitle { font-size: 21px }
+  .when { margin-block: 22px 24px; gap: 12px 20px; font-size: 15px }
+  .actions { gap: 22px }
+  .actions a { gap: 10px }
+  .deadlines { display: block; padding-block: 8px }
+  .deadlines div, .deadlines div + div { display: grid; grid-template-columns: 34% 1fr; gap: 10px; padding: 20px 0; border-left: none }
+  .deadlines div + div { border-top: 1px solid #c7d2ed }
+  .deadlines dt { font-size: 11px; margin-top: 4px }
+  .deadlines dd { margin: 0; font-size: 21px }
+  .section-title { flex-direction: column; align-items: start; gap: 20px }
+  .section-title p { font-size: 16px }
+  .section { padding-block: 56px }
+  .submission { padding: 26px }
+  footer .wrap { gap: 16px; justify-content: space-between }
+  footer .wrap > span { display: none }
+}
+@media (min-width: 561px) and (max-width: 780px) {
+  .hero { padding-block: 46px; align-items: start }
+  h1 { font-size: 9.2vw }
+  .model { position: absolute; top: 63px; width: 50%; right: -5%; margin: 0 }
+  .subtitle { font-size: 19px }
+}
+@media (max-width: 560px) {
+  .intro .eyebrow { font-size: 11.5px; gap: 9px }
+  .eyebrow span { width: 27px }
+  h1 { font-size: 14.25vw; line-height: 1 }
+  .subtitle { font-size: clamp(18px, 5vw, 22px) }
+  .when { font-size: clamp(13px, 3.6vw, 16px); gap: 8px 15px }
+  .when svg { width: 17px; height: 17px }
+  .actions { font-size: 14px; gap: 20px }
+  .actions .secondary { gap: 7px }
+  .actions .primary { padding-inline: 16px }
+  .actions a { min-height: 46px }
+  .model { width: 111%; margin: 22px 0 0 -5.5% }
+  h2 { font-size: clamp(36px, 9.3vw, 46px) }
+  .person img { width: min(100%, 31vw); margin-bottom: 18px }
+  .person h3 { font-size: 18px }
+  .person p, .organizers span { font-size: 14px }
+  .label { font-size: 10.5px; letter-spacing: .04em }
+  .panel { margin-top: 36px; padding-top: 28px }
+  .organizers { grid-template-columns: 1fr; gap: 23px }
+  .organizers a { font-size: 20px }
+  .contact { margin-top: 36px }
+  .schedule li { font-size: 16px; padding-block: 14px }
+  .program-note { font-size: 16px }
+}
+@media (max-width: 372px) {
+  .when { flex-direction: column; align-items: start }
+  .actions { gap: 15px; font-size: 13px }
+  .actions .primary { padding-inline: 13px }
+  .actions a { gap: 6px }
+  .submission { padding-inline: 18px }
+  .controls button { padding-inline: 8px; font-size: 13px }
+  .deadlines dd { font-size: 18px }
+}
+.print-date { display: none }
+@media print {
+  .print-date { display: inline }
+  :root { background: white; color: black; font-size: 10pt; --head: 0px }
+  .wrap { width: 100% }
+  .mast, footer, .skip, .controls, .model, .actions, .section-title .text-link { display: none }
+  .hero, .section, .deadlines { padding: 18pt 0 }
+  h1 { font-size: 34pt }
+  h2 { font-size: 26pt }
+  .section-title { margin-bottom: 14pt }
+  .section-title p { font-size: 11pt }
+  .paper-grid { display: block }
+  .submission { margin-top: 20pt; padding: 12pt 0 }
+  .speakers, .organizers { grid-template-columns: repeat(2, 1fr) }
+  .person, .organizers li, .schedule li, .panel { break-inside: avoid }
+  .person img { width: 80pt }
+  .print-program main > :not(#program) { display: none }
+  #program { border: 0; break-before: page }
+  #program::before { content: 'GUC 2027    /    Generation Under Constraints    /    ICLR 2027'; display: block; margin-bottom: 14pt; font-size: 11pt; color: var(--link) }
+  .schedule { grid-template-columns: 1fr 1fr; gap: 20pt }
+  .schedule li { padding: 7pt 0; gap: 4pt; font-size: 10pt }
+  .program-note { font-size: 10pt }
+  .print-program .program-note a::after { content: ' (fioretto@virginia.edu)' }
+  summary::after { display: none }
+  summary { font-size: 10pt; padding: 5pt 0 }
+}
